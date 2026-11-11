@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Demorix777 — админка</title>
+<style>
+  :root{--bg:#111116;--panel:#18181f;--line:rgba(212,175,55,.16);--gold:#d4af37;--text:#ece8e2;--muted:#8d887f;--ok:#4caf50;--err:#e05a5a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--gold)}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(17,17,22,.92);backdrop-filter:blur(8px);z-index:20;flex-wrap:wrap}
+  header.top .brand{font-size:13px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:8px}
+  .badge.live{color:#8bd48f;border-color:rgba(76,175,80,.45)}
+  .badge.demo{color:#e0b85a;border-color:rgba(212,175,55,.45)}
+  .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .login-wrap{max-width:420px;margin:8vh auto;padding:0 16px}
+  .login-wrap h1{font-size:20px;margin:0 0 6px}
+  .login-wrap p{color:var(--muted);margin:0 0 16px;font-size:13px}
+  label.f{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:12px 0 5px}
+  input[type=text],input[type=password],input[type=url],input[type=email],textarea,select{width:100%;background:#101015;border:1px solid rgba(255,255,255,.09);border-radius:9px;color:var(--text);padding:9px 11px;font:inherit;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:rgba(212,175,55,.55)}
+  input.bad,textarea.bad{border-color:rgba(224,90,90,.75)!important;box-shadow:0 0 0 2px rgba(224,90,90,.12)}
+  textarea{resize:vertical;min-height:38px}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:#20202a;color:var(--text);padding:8px 14px}
+  button:hover{border-color:rgba(212,175,55,.5)}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#171408;font-weight:600}
+  button.ghost{background:transparent}
+  button.danger{color:#ff9a9a;border-color:rgba(224,90,90,.35)}
+  button.mini{padding:4px 8px;font-size:12px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .panel{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 57px)}
+  aside.tabs{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px;position:sticky;top:57px;align-self:start}
+  aside.tabs button{text-align:left;background:transparent;border:1px solid transparent;padding:9px 12px;color:#c8c3ba}
+  aside.tabs button.on{background:rgba(212,175,55,.12);border-color:var(--line);color:var(--gold)}
+  aside.tabs .admin-only{margin-top:10px}
+  main.editor{padding:20px 22px 80px}
+  .ed-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .ed-head h2{margin:0;font-size:18px}
+  .ed-head .hint{color:var(--muted);font-size:12px}
+  .savebar{position:fixed;right:22px;bottom:18px;display:flex;gap:10px;align-items:center;background:rgba(24,24,31,.95);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:15}
+  .savebar .state{font-size:12px;color:var(--muted);min-width:90px}
+  .field-row{border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px;margin-bottom:12px;background:#15151b}
+  .field-row .k{font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+  .lang-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .lang-grid .lbl{font-size:10px;color:var(--muted);margin-bottom:3px}
+  .item{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px;margin-bottom:12px;display:grid;grid-template-columns:110px 1fr;gap:12px}
+  .item .thumb{width:110px;height:80px;object-fit:cover;border-radius:8px;background:#0d0d12;border:1px solid rgba(255,255,255,.06)}
+  .item .body{min-width:0}
+  .item .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .emoji-btn{background:#101015;border:1px solid rgba(255,255,255,.09);padding:6px 9px;font-size:14px}
+  .picker{position:absolute;z-index:60;width:320px;max-height:340px;overflow:auto;background:#1b1b23;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.55);display:none}
+  .picker.open{display:block}
+  .picker .cat{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:8px 4px 4px}
+  .picker .grid{display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
+  .picker .grid button{background:transparent;border:none;font-size:18px;padding:4px;line-height:1;border-radius:6px}
+  .picker .grid button:hover{background:rgba(212,175,55,.18)}
+  .picker .media{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 4px}
+  .picker .media button{padding:0;border:1px solid rgba(255,255,255,.08);border-radius:8px;overflow:hidden;background:#0d0d12;height:56px}
+  .picker .media img{width:100%;height:100%;object-fit:cover}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1f2a1f;border:1px solid rgba(76,175,80,.45);color:#c9f0cb;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:80}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:#2a1b1b;border-color:rgba(224,90,90,.45);color:#f3c9c9}
+  .notice{border:1px solid rgba(212,175,55,.28);background:rgba(212,175,55,.06);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#e2d6b3;margin-bottom:14px}
+  .notice code{background:#00000055;padding:1px 5px;border-radius:4px}
+  .empty{color:var(--muted);font-size:13px;padding:8px 2px}
+  @media(max-width:760px){
+    .panel{grid-template-columns:1fr}
+    aside.tabs{position:static;flex-direction:row;flex-wrap:wrap;overflow:visible;border-right:none;border-bottom:1px solid var(--line);padding:10px 12px}
+    aside.tabs button{white-space:nowrap}
+    .lang-grid{grid-template-columns:1fr}
+    .item{grid-template-columns:1fr}
+    .item .thumb{width:100%;height:120px}
+    main.editor{padding:16px 14px 110px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div><span class="brand">DEMORIX777 · ADMIN</span><span id="modeBadge" class="badge">…</span></div>
+  <div class="top-actions">
+    <a href="index.html" class="ghost" style="font-size:13px">Открыть сайт ↗</a>
+    <span id="who" style="font-size:12px;color:var(--muted)"></span>
+    <button id="logoutBtn" class="ghost" hidden>Выйти</button>
+  </div>
+</header>
+
+<main>
+  <section id="loginView" class="login-wrap">
+    <div class="card">
+      <h1>Вход в админку</h1>
+      <p id="loginHint">Логин и пароль. Всё, что меняешь тут, сразу появляется на сайте.</p>
+      <form id="loginForm" autocomplete="on">
+        <label class="f" for="loginUser">Логин</label>
+        <input id="loginUser" type="text" autocomplete="username" placeholder="Demor1313" required>
+        <label class="f" for="loginPass">Пароль</label>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        <div class="row" style="margin-top:16px">
+          <button id="loginBtn" class="primary" type="submit">Войти</button>
+          <button id="signupBtn" class="ghost" type="button">Создать аккаунт</button>
+        </div>
+      </form>
+      <div id="loginMsg" style="margin-top:12px;font-size:12.5px;color:var(--err)"></div>
+      <div id="loginHelp" class="notice" style="margin-top:16px;display:none"></div>
+    </div>
+  </section>
+
+  <section id="panelView" class="panel" hidden>
+    <aside class="tabs" id="tabs">
+      <button data-tab="texts" class="on">📝 Тексты</button>
+      <button data-tab="gallery">🖼 Фото</button>
+      <button data-tab="timeline">🛤 Таймлайн</button>
+      <button data-tab="events">✨ События</button>
+      <button data-tab="social">🔗 Ссылки</button>
+      <button data-tab="music">🎵 Музыка</button>
+      <button data-tab="sfx" class="admin-only">🔊 Звуки</button>
+      <button data-tab="emoji">🙂 Эмодзи</button>
+      <button data-tab="settings">⚙️ Настройки</button>
+    </aside>
+    <div class="editor">
+      <div class="ed-head">
+        <div><h2 id="tabTitle">Тексты</h2><div class="hint" id="tabHint"></div></div>
+        <div class="row">
+          <button id="previewBtn" class="ghost" onclick="window.open('index.html','_blank')">Посмотреть сайт ↗</button>
+        </div>
+      </div>
+      <div id="tabBody"></div>
+    </div>
+  </section>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <span class="state" id="saveState"></span>
+  <button id="saveBtn" class="primary">Сохранить</button>
+</div>
+<div class="picker" id="picker"></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/content.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -382,13 +382,21 @@
   var elThanksTitle = document.getElementById("egThanksTitle");
   var elThanksSub = document.getElementById("egThanksSub");
 
-  /* ---------- Музыка ---------- */
-  var hackAudio = new Audio("assets/hack.mp3");
-  var museumAudio = new Audio("assets/museum-audio.mp3");
+  /* ---------- Музыка (пути можно менять в админке) ---------- */
+  function sfxSrc(key, fallback) {
+    try {
+      var d = window.SiteContent && window.SiteContent.data;
+      var v = d && d.sfx && d.sfx[key];
+      if (v) return v;
+    } catch (e) {}
+    return fallback;
+  }
+  var hackAudio = new Audio(sfxSrc("hack", "assets/hack.mp3"));
+  var museumAudio = new Audio(sfxSrc("museum", "assets/museum-audio.mp3"));
   museumAudio.loop = true;
-  var narratorAudio = new Audio("assets/narrator.mp3");
-  var doorCreakAudio = new Audio("assets/door-creak.mp3");
-  var creditsMusic = new Audio("assets/credits-music.mp3");
+  var narratorAudio = new Audio(sfxSrc("narrator", "assets/narrator.mp3"));
+  var doorCreakAudio = new Audio(sfxSrc("door", "assets/door-creak.mp3"));
+  var creditsMusic = new Audio(sfxSrc("credits", "assets/credits-music.mp3"));
   function fadeOut(a, cb) {
     var iv = setInterval(function () {
       if (a.volume > 0.05) a.volume -= 0.05; else { a.volume = 0; a.pause(); clearInterval(iv); if (cb) cb(); }
