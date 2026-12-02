@@ -52,7 +52,7 @@
       el.innerHTML = v ? v + " " : "";
     });
     var k = e.kickers || {};
-    ["story", "gallery", "stats"].forEach(function (name) {
+    ["story", "gallery", "projects", "stats"].forEach(function (name) {
       var el = $("kicker" + name.charAt(0).toUpperCase() + name.slice(1));
       if (el) el.innerHTML = k[name] ? k[name] + " " : "";
     });
@@ -133,6 +133,74 @@
     });
   }
 
+  function renderProjects() {
+    var host = $("projectsGrid");
+    if (!host) return;
+    host.innerHTML = "";
+    var list = (data.projects || []).filter(function (p) { return p && p.name && isHttpLink(p.href); });
+    list.forEach(function (p) {
+      var a = document.createElement("a");
+      a.className = "project-card matte";
+      a.href = String(p.href).trim();
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("aria-label", p.name + " — " + t("projectOpen"));
+
+      var shot = document.createElement("div");
+      shot.className = "pc-shot";
+      var img = document.createElement("img");
+      img.alt = p.name;
+      img.loading = "lazy";
+      if (isMedia(p.thumb)) img.src = p.thumb;
+      img.onerror = function () {
+        shot.style.background = "linear-gradient(135deg,#1d1d25,#101015)";
+        if (img.parentNode) img.parentNode.removeChild(img);
+      };
+      shot.appendChild(img);
+
+      var badge = (p.badge && (p.badge[lang] || p.badge.ru)) || "";
+      if (badge) {
+        var bd = document.createElement("span");
+        bd.className = "pc-badge";
+        bd.textContent = badge;
+        shot.appendChild(bd);
+      }
+
+      var body = document.createElement("div");
+      body.className = "pc-body";
+      var nm = document.createElement("p");
+      nm.className = "pc-name";
+      nm.textContent = p.name;
+      body.appendChild(nm);
+      var tag = (p.tag && (p.tag[lang] || p.tag.ru)) || "";
+      if (tag) {
+        var tg = document.createElement("p");
+        tg.className = "pc-tag";
+        tg.textContent = tag;
+        body.appendChild(tg);
+      }
+      var hint = (p.hint && (p.hint[lang] || p.hint.ru)) || "";
+      if (hint) {
+        var hn = document.createElement("p");
+        hn.className = "pc-note";
+        hn.textContent = hint;
+        body.appendChild(hn);
+      }
+      var go = document.createElement("span");
+      go.className = "pc-go";
+      go.textContent = t("projectOpen") + " →";
+      body.appendChild(go);
+
+      a.appendChild(shot);
+      a.appendChild(body);
+      host.appendChild(a);
+    });
+    if (!list.length) {
+      var sec = $("projects");
+      if (sec) sec.style.display = "none";
+    }
+  }
+
   function renderEvents() {
     var banner = $("eventBanner");
     if (!banner) return;
@@ -177,6 +245,7 @@
     renderSocial();
     renderTimeline();
     renderGallery();
+    renderProjects();
     renderEvents();
     updateMusicButton();
     translateSteamStatus();

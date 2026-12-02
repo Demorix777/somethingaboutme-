@@ -22,6 +22,7 @@
         navStory: "История",
         navGallery: "Галерея",
         navStats: "Статистика",
+        navProjects: "Проекты",
         eyebrow: "Минск → Астурия",
         heroTitle: "Привет, я Даниил<br>(Demorix777)",
         heroSubtitle: "Разработчик ПО • Фотограф • Геймер из Беларуси, Минск, живущий в Астурии, Испания",
@@ -39,6 +40,11 @@
         galleryKicker: "Фотографии",
         galleryTitle: "Немного моих фотографий",
         galleryText: "Тут собрал несколько фотографий, которые мне нравятся: поездки, город, дождь и просто случайные моменты.",
+        projectsKicker: "Проекты",
+        projectsTitle: "Что я сделал",
+        projectsText: "Живые вещи, а не скриншоты: нажми на карточку — откроется сам проект.",
+        projectsAll: "Все проекты — каталог",
+        projectOpen: "открыть",
         photoGas: "заправка",
         photoParis: "ПАРИЖ — эйфелева башня",
         photoStation: "вокзал во время дождя",
@@ -60,6 +66,7 @@
         navStory: "Story",
         navGallery: "Gallery",
         navStats: "Statistics",
+        navProjects: "Projects",
         eyebrow: "Minsk → Asturias",
         heroTitle: "Hi, I am Daniil<br>(Demorix777)",
         heroSubtitle: "Software developer • Photographer • Gamer from Minsk, Belarus, living in Asturias, Spain",
@@ -77,6 +84,11 @@
         galleryKicker: "Photos",
         galleryTitle: "A few of my photos",
         galleryText: "Here are a few photos I like: trips, city scenes, rain and simply random moments.",
+        projectsKicker: "Projects",
+        projectsTitle: "What I built",
+        projectsText: "Living things, not screenshots: tap a card and the project itself opens.",
+        projectsAll: "All projects — catalogue",
+        projectOpen: "open",
         photoGas: "gas station",
         photoParis: "PARIS — Eiffel Tower",
         photoStation: "station in the rain",
@@ -98,6 +110,7 @@
         navStory: "Historia",
         navGallery: "Galería",
         navStats: "Estadísticas",
+        navProjects: "Proyectos",
         eyebrow: "Minsk → Asturias",
         heroTitle: "Hola, soy Daniil<br>(Demorix777)",
         heroSubtitle: "Desarrollador de software • Fotógrafo • Gamer de Minsk, Bielorrusia, viviendo en Asturias, España",
@@ -115,6 +128,11 @@
         galleryKicker: "Fotos",
         galleryTitle: "Algunas de mis fotos",
         galleryText: "Aquí reuní algunas fotos que me gustan: viajes, ciudad, lluvia y momentos casuales.",
+        projectsKicker: "Proyectos",
+        projectsTitle: "Lo que he hecho",
+        projectsText: "Cosas vivas, no capturas: pulsa una tarjeta y se abre el proyecto.",
+        projectsAll: "Todos los proyectos — catálogo",
+        projectOpen: "abrir",
         photoGas: "gasolinera",
         photoParis: "PARÍS — Torre Eiffel",
         photoStation: "estación bajo la lluvia",
@@ -140,6 +158,60 @@
       { src: MEDIA + "station-rain.png", alt: "Вокзал во время дождя", size: "normal", cap: { ru: "вокзал во время дождя", en: "station in the rain", es: "estación bajo la lluvia" } },
       { src: MEDIA + "motorcycle.png", alt: "Мотоцикл", size: "normal", cap: { ru: "мотоцикл", en: "motorcycle", es: "motocicleta" } },
       { src: MEDIA + "maine-coon.png", alt: "Взгляд мейн-куна", size: "normal", cap: { ru: "Взгляд мейн-куна", en: "Maine Coon gaze", es: "Mirada de Maine Coon" } }
+    ],
+
+    /* Проекты на главной. href — живой сайт проекта (карточка ведёт сразу туда),
+       thumb — превью, badge — короткий статус, hint — необязательная приписка. */
+    projects: [
+      {
+        name: "CHAOS CHESS",
+        thumb: MEDIA + "projects/chaos-chess.jpg",
+        href: "https://demorix777.github.io/demorix-hub/projects/chaos-chess/",
+        badge: { ru: "играть", en: "play", es: "jugar" },
+        tag: {
+          ru: "Шахматы, которые сходят с ума: 301 событие, боссы и рейтинг Эло.",
+          en: "Chess that goes insane: 301 events, bosses and an Elo ladder.",
+          es: "Ajedrez que se vuelve loco: 301 eventos, jefes y Elo."
+        },
+        hint: {
+          ru: "офлайн-копия · онлайн-матчи требуют сервер",
+          en: "offline copy · online matches need a server",
+          es: "copia offline · las partidas online necesitan servidor"
+        }
+      },
+      {
+        name: "DEMORIX // GRIND",
+        thumb: MEDIA + "projects/grind.jpg",
+        href: "https://demorix777.github.io/demorix-grind/",
+        badge: { ru: "живой сайт", en: "live site", es: "sitio en vivo" },
+        tag: {
+          ru: "Steam и PSN в одном флексе: статистика, платины, прогресс.",
+          en: "Steam and PSN flex in one place: stats, platinums, progress.",
+          es: "Steam y PSN en un solo flex: estadísticas, platinos, progreso."
+        }
+      },
+      {
+        name: "COMPLETIONIST",
+        thumb: MEDIA + "projects/completionist.jpg",
+        href: "https://demorix777.github.io/completionist-site/",
+        badge: { ru: "живой сайт", en: "live site", es: "sitio en vivo" },
+        tag: {
+          ru: "Трекер 100% в Steam: что добивать, сколько осталось и зачем.",
+          en: "A Steam 100% tracker: what to finish, how much is left and why.",
+          es: "Rastreador de 100% en Steam: qué terminar y cuánto falta."
+        }
+      },
+      {
+        name: "THE SKEPTIC REPORT",
+        thumb: MEDIA + "projects/skeptic-report.jpg",
+        href: "https://demorix777.github.io/demorix-hub/projects/skeptic-report/",
+        badge: { ru: "живой сайт", en: "live site", es: "sitio en vivo" },
+        tag: {
+          ru: "Архив полевых отчётов и досье в эстетике Windows 2000.",
+          en: "A field-report and dossier archive in Windows 2000 aesthetics.",
+          es: "Archivo de informes y expedientes con estética de Windows 2000."
+        }
+      }
     ],
 
     timeline: [
@@ -191,7 +263,7 @@
     emoji: {
       brand: "",
       music: "🎧",
-      kickers: { story: "🛤️", gallery: "📷", stats: "📊" },
+      kickers: { story: "🛤️", gallery: "📷", projects: "🧩", stats: "📊" },
       stats: { games: "🎮", perfect: "🏆", tiktok: "🎵", youtube: "▶️", achievements: "🏅", instagram: "📸" },
       admin: "⚙️"
     },

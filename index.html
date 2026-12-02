@@ -58,6 +58,24 @@
     .stat-emoji{display:inline-block;margin-right:.35rem;filter:saturate(.9)}
     .emoji-img{height:1.15em;width:auto;display:inline-block;vertical-align:-.18em;border-radius:3px}
     #eventEmoji .emoji-img,#brandEmoji .emoji-img{height:1.05em}
+    /* --- проекты: карточки ведут прямо на живой сайт --- */
+    .proj-grid{display:grid;gap:.75rem;grid-template-columns:1fr}
+    @media (min-width:560px){.proj-grid{grid-template-columns:1fr 1fr}}
+    @media (min-width:1000px){.proj-grid{grid-template-columns:repeat(4,1fr)}}
+    .project-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:1rem;text-decoration:none;transition:transform .35s,border-color .35s,box-shadow .35s}
+    .project-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.45);box-shadow:0 22px 46px rgba(0,0,0,.45)}
+    .project-card .pc-shot{position:relative;overflow:hidden;background:#101015;aspect-ratio:16/10}
+    @supports not (aspect-ratio:1/1){.project-card .pc-shot{height:150px}}
+    .project-card .pc-shot img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.9);transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .7s}
+    .project-card:hover .pc-shot img{transform:scale(1.05);filter:saturate(1) brightness(1.02)}
+    .project-card .pc-badge{position:absolute;top:.55rem;left:.55rem;padding:.18rem .55rem;border-radius:999px;background:rgba(13,13,17,.84);border:1px solid rgba(212,175,55,.38);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}
+    .project-card .pc-body{display:flex;flex:1;flex-direction:column;gap:.4rem;padding:.9rem 1rem 1.1rem}
+    .project-card .pc-name{font-size:1rem;letter-spacing:.06em;color:#ece8e2}
+    .project-card .pc-tag{font-size:.8rem;line-height:1.5;color:#969188}
+    .project-card .pc-go{margin-top:auto;padding-top:.6rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#d4af37}
+    .project-card .pc-note{font-size:.68rem;line-height:1.45;color:#6f6a62}
+    .proj-all{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.25rem;padding:.6rem 1.1rem;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);font-size:.78rem;letter-spacing:.08em;color:#e0c977;text-decoration:none;transition:background .3s,border-color .3s}
+    .proj-all:hover{background:rgba(212,175,55,.18);border-color:rgba(212,175,55,.6)}
   </style>
 </head>
 <body class="font-sans antialiased">
@@ -68,6 +86,7 @@
       <a href="#home" class="text-sm font-semibold tracking-[.22em] text-ambermute"><span id="brandEmoji"></span><span id="brandText">DEMORIX777</span></a>
       <div class="hidden gap-6 text-xs text-stone-400 sm:flex">
         <a href="#story" data-i18n="navStory" class="hover:text-ambermute">История</a>
+        <a href="#projects" data-i18n="navProjects" class="hover:text-ambermute">Проекты</a>
         <a href="#gallery" data-i18n="navGallery" class="hover:text-ambermute">Галерея</a>
         <a href="#stats" data-i18n="navStats" class="hover:text-ambermute">Статистика</a>
       </div>
@@ -85,6 +104,7 @@
     </nav>
     <div id="mobileMenu" class="mobile-menu gap-1 border-t border-white/5 px-5 py-3 text-xs text-stone-400 sm:hidden">
       <a href="#story" data-i18n="navStory" class="block py-2 hover:text-ambermute">История</a>
+      <a href="#projects" data-i18n="navProjects" class="block py-2 hover:text-ambermute">Проекты</a>
       <a href="#gallery" data-i18n="navGallery" class="block py-2 hover:text-ambermute">Галерея</a>
       <a href="#stats" data-i18n="navStats" class="block py-2 hover:text-ambermute">Статистика</a>
     </div>
@@ -127,6 +147,16 @@
         <h2 class="mt-3 font-serif text-4xl" data-i18n="storyTitle">Моя история</h2>
       </div>
       <div id="timelineList" class="timeline relative mt-10 space-y-8 pl-9 sm:mt-12 sm:space-y-10"></div>
+    </section>
+
+    <section id="projects" class="mx-auto max-w-6xl px-5 py-16">
+      <div class="reveal max-w-2xl">
+        <p class="text-xs uppercase tracking-[.25em] text-ambermute"><span id="kickerProjects"></span><span data-i18n="projectsKicker">Проекты</span></p>
+        <h2 class="mt-3 font-serif text-4xl" data-i18n="projectsTitle">Что я сделал</h2>
+        <p class="mt-4 leading-7 text-stone-400" data-i18n="projectsText">Живые вещи, а не скриншоты: нажми на карточку — откроется сам проект.</p>
+      </div>
+      <div id="projectsGrid" class="proj-grid mt-8"></div>
+      <a id="projectsAll" class="proj-all" href="https://demorix777.github.io/demorix-hub/" target="_blank" rel="noopener"><span data-i18n="projectsAll">Все проекты — каталог</span> <span aria-hidden="true">→</span></a>
     </section>
 
     <section id="gallery" class="mx-auto max-w-6xl px-5 py-16">
