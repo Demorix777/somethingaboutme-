@@ -76,6 +76,7 @@
     .project-card .pc-note{font-size:.68rem;line-height:1.45;color:#6f6a62}
     .proj-all{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.25rem;padding:.6rem 1.1rem;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);font-size:.78rem;letter-spacing:.08em;color:#e0c977;text-decoration:none;transition:background .3s,border-color .3s}
     .proj-all:hover{background:rgba(212,175,55,.18);border-color:rgba(212,175,55,.6)}
+    .cat-block .proj-all{margin-top:0;align-self:flex-start;white-space:nowrap;padding:.8rem 1.5rem;font-size:.84rem}
     /* --- модалка проекта --- */
     .pmodal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:14px}
     .pmodal.open{display:flex}
@@ -116,13 +117,13 @@
         <a href="#stats" data-i18n="navStats" class="hover:text-ambermute">Статистика</a>
       </div>
       <div class="flex items-center gap-2">
-        <button id="menuButton" class="sm:hidden rounded-lg border border-white/10 px-3 py-1.5 text-xs text-stone-300" aria-expanded="false" aria-label="Меню">☰</button>
+        <button id="menuButton" class="sm:hidden rounded-lg border border-white/10 px-3 py-1.5 text-xs text-stone-300" aria-expanded="false" aria-label="Меню">Меню</button>
         <div class="relative">
-          <button id="languageButton" class="rounded-full border border-white/10 px-3 py-1.5 text-xs text-stone-300" aria-expanded="false" title="Автоперевод / Translation">🇷🇺 Русский ▾</button>
+          <button id="languageButton" class="rounded-full border border-white/10 px-3 py-1.5 text-xs text-stone-300" aria-expanded="false" title="Автоперевод / Translation">Русский ▾</button>
           <div id="languageMenu" class="lang-menu absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-white/10 bg-[#1a1a20] p-1 text-xs shadow-2xl">
-            <button class="lang-option w-full rounded-lg px-3 py-2 text-left hover:bg-white/5" data-lang="es">🇪🇸 Español</button>
-            <button class="lang-option w-full rounded-lg px-3 py-2 text-left hover:bg-white/5" data-lang="en">🇬🇧 English</button>
-            <button class="lang-option w-full rounded-lg px-3 py-2 text-left hover:bg-white/5" data-lang="ru">🇷🇺 Русский</button>
+            <button class="lang-option w-full rounded-lg px-3 py-2 text-left hover:bg-white/5" data-lang="es">Español</button>
+            <button class="lang-option w-full rounded-lg px-3 py-2 text-left hover:bg-white/5" data-lang="en">English</button>
+            <button class="lang-option w-full rounded-lg px-3 py-2 text-left hover:bg-white/5" data-lang="ru">Русский</button>
           </div>
         </div>
       </div>
@@ -178,10 +179,14 @@
       <div class="reveal max-w-2xl">
         <p class="text-xs uppercase tracking-[.25em] text-ambermute"><span id="kickerProjects"></span><span data-i18n="projectsKicker">Проекты</span></p>
         <h2 class="mt-3 font-serif text-4xl" data-i18n="projectsTitle">Что я сделал</h2>
-        <p class="mt-4 leading-7 text-stone-400" data-i18n="projectsText">Нажми на карточку — расскажу, что это за штука. Внутри кнопки: открыть сайт или скачать сборку.</p>
       </div>
-      <div id="projectsGrid" class="proj-grid mt-8"></div>
-      <a id="projectsAll" class="proj-all" href="https://demorix777.github.io/demorix-hub/" target="_blank" rel="noopener"><span data-i18n="projectsAll">Все проекты — каталог</span> <span aria-hidden="true">→</span></a>
+      <div class="cat-block matte mt-8 flex flex-col gap-6 rounded-2xl p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+        <div class="min-w-0">
+          <h3 class="font-serif text-2xl" data-i18n="catalogueTitle">Каталог проектов</h3>
+          <p class="mt-2 max-w-xl text-sm leading-6 text-stone-400" data-i18n="catalogueText">Игры, сайты, приложения и моды — с описанием, стеком и ссылками.</p>
+        </div>
+        <a class="proj-all" href="https://demorix777.github.io/demorix-hub/"><span data-i18n="catalogueGo">Посмотреть</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
     <section id="gallery" class="mx-auto max-w-6xl px-5 py-16">
@@ -212,7 +217,7 @@
   <footer class="border-t border-white/5 py-10 text-center text-xs text-stone-500">
     © 2026 Demorix. <span data-i18n="rights">Все права защищены.</span>
     <div id="autoNote" class="footer-note">Перевод автоматический — возможны неточности</div>
-    <a id="adminLink" class="admin-link" href="admin.html" title="Админка">⚙️</a>
+    <a id="adminLink" class="admin-link" href="admin.html" title="Админка">admin</a>
   </footer>
 
   <button id="musicButton" class="bottom-music rounded-full bg-ambermute px-4 py-2 text-xs font-medium text-[#181612] transition hover:bg-[#e3c45b] sm:px-5 sm:py-3 sm:text-sm"><span id="musicEmoji"></span> <span data-i18n="musicOn">Включить мою любимую музыку</span></button>
@@ -245,6 +250,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/lang-first.js"></script>
   <script src="js/site.js"></script>
   <script src="easter-egg.js"></script>
 </body>

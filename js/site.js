@@ -16,7 +16,7 @@
   var liveStats = null;
   var steamMode = "offline", steamGame = null, steamLast = null;
 
-  var FLAGS = { ru: "🇷🇺 Русский", en: "🇬🇧 English", es: "🇪🇸 Español" };
+  var FLAGS = { ru: "Русский", en: "English", es: "Español" };
 
   function $(id) { return document.getElementById(id); }
   function t(key) { return C.text(lang, key); }
@@ -378,7 +378,7 @@
     if (!el) return;
     el.innerHTML = '<span id="musicEmoji"></span> <span></span>';
     var emoji = (data.emoji && data.emoji.music) || "";
-    $("musicEmoji").innerHTML = emoji || "🎧";
+    $("musicEmoji").innerHTML = emoji;
     el.lastElementChild.textContent = musicOn ? t("musicOff") : t("musicOn");
   }
 
@@ -544,6 +544,17 @@
     void saved;
 
     setLang(C.pickLang(), false);
+
+    var savedLang = false;
+    try { savedLang = !!localStorage.getItem("demorix_lang"); } catch (e) {}
+    var langInQuery = /[?&]lang=/.test(location.search);
+    if (!savedLang && !langInQuery && window.openLangChooser) {
+      window.openLangChooser({
+        key: "demorix_lang",
+        accent: "#d4af37",
+        onPick: function (l) { setLang(l, true); }
+      });
+    }
 
     var menu = $("languageMenu");
     var btn = $("languageButton");

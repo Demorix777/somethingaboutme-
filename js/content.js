@@ -44,6 +44,9 @@
         projectsTitle: "Что я сделал",
         projectsText: "Нажми на карточку — расскажу, что это за штука. Внутри кнопки: открыть сайт или скачать сборку.",
         projectsAll: "Все проекты — каталог",
+        catalogueTitle: "Каталог проектов",
+        catalogueText: "Игры, сайты, приложения и моды — с описанием, стеком и ссылками.",
+        catalogueGo: "Посмотреть",
         projectOpen: "открыть",
         kindGame: "игра",
         kindSite: "сайт",
@@ -101,6 +104,9 @@
         projectsTitle: "What I built",
         projectsText: "Tap a card and I'll explain what it is. Inside: open the site or grab the build.",
         projectsAll: "All projects — catalogue",
+        catalogueTitle: "Project catalogue",
+        catalogueText: "Games, sites, apps and mods — with a description, stack and links.",
+        catalogueGo: "Have a look",
         projectOpen: "open",
         kindGame: "game",
         kindSite: "site",
@@ -158,6 +164,9 @@
         projectsTitle: "Lo que he hecho",
         projectsText: "Pulsa una tarjeta y te cuento qué es. Dentro: abrir el sitio o descargar la build.",
         projectsAll: "Todos los proyectos — catálogo",
+        catalogueTitle: "Catálogo de proyectos",
+        catalogueText: "Juegos, sitios, apps y mods — con descripción, stack y enlaces.",
+        catalogueGo: "Ver",
         projectOpen: "abrir",
         kindGame: "juego",
         kindSite: "sitio",
@@ -539,10 +548,10 @@
     ],
 
     social: [
-      { label: "Instagram", url: "https://www.instagram.com/demorix777/", emoji: "📸" },
-      { label: "YouTube", url: "https://www.youtube.com/@konfeta4573", emoji: "▶️" },
-      { label: "TikTok", url: "https://www.tiktok.com/@_realdemor1313_", emoji: "🎵" },
-      { label: "Steam", url: "https://steamcommunity.com/id/Demorix777/", emoji: "🎮" }
+      { label: "Instagram", url: "https://www.instagram.com/demorix777/", emoji: "" },
+      { label: "YouTube", url: "https://www.youtube.com/@konfeta4573", emoji: "" },
+      { label: "TikTok", url: "https://www.tiktok.com/@_realdemor1313_", emoji: "" },
+      { label: "Steam", url: "https://steamcommunity.com/id/Demorix777/", emoji: "" }
     ],
 
     music: [
@@ -563,16 +572,16 @@
 
     emoji: {
       brand: "",
-      music: "🎧",
-      kickers: { story: "🛤️", gallery: "📷", projects: "🧩", stats: "📊" },
-      stats: { games: "🎮", perfect: "🏆", tiktok: "🎵", youtube: "▶️", achievements: "🏅", instagram: "📸" },
-      admin: "⚙️"
+      music: "",
+      kickers: { story: "", gallery: "", projects: "", stats: "" },
+      stats: { games: "", perfect: "", tiktok: "", youtube: "", achievements: "", instagram: "" },
+      admin: ""
     },
 
     /* События — плашка под шапкой. active:true = показывать. */
     events: [
       {
-        emoji: "✨",
+        emoji: "",
         text: { ru: "Сайт теперь обновляется с телефона — прямо из админки", en: "The site is now editable from the admin panel", es: "El sitio ya se puede editar desde el panel de administración" },
         url: "",
         active: false

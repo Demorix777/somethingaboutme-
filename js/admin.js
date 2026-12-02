@@ -80,7 +80,7 @@
         if (row.role !== "admin") {
           throw new Error("Аккаунт «" + (row.username || "?") + "» без прав админа. Выполни promote_admin.sql в Supabase.");
         }
-        $("who").textContent = "👤 " + (row.username || "admin");
+        $("who").textContent = "" + (row.username || "admin");
         state.session = session;
         return C.init();
       })
@@ -118,7 +118,7 @@
         $("loginMsg").textContent = "В демо-режиме доступен только логин " + (CFG.adminUsername || "Demor1313");
         return;
       }
-      $("who").textContent = "👤 " + user + " (демо)";
+      $("who").textContent = "" + user + " (демо)";
       C.init().then(function () { state.ready = true; showPanel(); });
       return;
     }
@@ -362,7 +362,7 @@
   }
 
   function emojiBtn(target, replace) {
-    var b = el("button", "emoji-btn", "🙂");
+    var b = el("button", "emoji-btn", "");
     b.type = "button";
     b.title = "Вставить эмодзи или картинку";
     b.onclick = function (e) {
@@ -537,7 +537,7 @@
       $("saveState").textContent = "сохраняю…";
       return C.save(state.tab, state.draft).then(function () {
         state.dirty = false;
-        $("saveState").textContent = "сохранено ✓";
+        $("saveState").textContent = "сохранено";
         toast(state.client ? "Сохранено — уже на сайте" : "Сохранено локально (демо)");
       });
     }).catch(function (e) {
@@ -683,7 +683,7 @@
         ev.text = ev.text || {};
         var card = div("field-row");
         var top = div("row");
-        var em = textInput(ev.emoji, function (v) { ev.emoji = v; markDirty(); }, "✨");
+        var em = textInput(ev.emoji, function (v) { ev.emoji = v; markDirty(); }, "");
         em.style.maxWidth = "90px";
         top.appendChild(labeled("Эмодзи", em));
         top.appendChild(emojiBtn(em));
@@ -721,7 +721,7 @@
         var card = div("field-row");
         var top = div("row");
         top.appendChild(labeled("Название", textInput(s.label, function (v) { s.label = v; markDirty(); }, "Instagram")));
-        var em = textInput(s.emoji, function (v) { s.emoji = v; markDirty(); }, "📸");
+        var em = textInput(s.emoji, function (v) { s.emoji = v; markDirty(); }, "");
         em.style.maxWidth = "90px";
         top.appendChild(labeled("Эмодзи", em));
         top.appendChild(emojiBtn(em));
@@ -732,7 +732,7 @@
       });
       var add = div("row");
       addBtn(add, "＋ Добавить ссылку", function () {
-        state.draft.push({ label: "", url: "", emoji: "🔗" });
+        state.draft.push({ label: "", url: "", emoji: "" });
         markDirty(); draw();
       });
       body.appendChild(add);
@@ -838,7 +838,7 @@
     FIELDS.forEach(function (f) {
       var card = div("field-row");
       var r = div("row");
-      var inp = textInput(get(f[0]), function (v) { set(f[0], v); markDirty(); }, "🙂");
+      var inp = textInput(get(f[0]), function (v) { set(f[0], v); markDirty(); }, "");
       inp.style.maxWidth = "140px";
       r.appendChild(inp);
       r.appendChild(emojiBtn(inp));
