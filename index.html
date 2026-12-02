@@ -61,7 +61,7 @@
     /* --- проекты: карточки ведут прямо на живой сайт --- */
     .proj-grid{display:grid;gap:.75rem;grid-template-columns:1fr}
     @media (min-width:560px){.proj-grid{grid-template-columns:1fr 1fr}}
-    @media (min-width:1000px){.proj-grid{grid-template-columns:repeat(4,1fr)}}
+    @media (min-width:1000px){.proj-grid{grid-template-columns:repeat(3,1fr)}}
     .project-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:1rem;text-decoration:none;transition:transform .35s,border-color .35s,box-shadow .35s}
     .project-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.45);box-shadow:0 22px 46px rgba(0,0,0,.45)}
     .project-card .pc-shot{position:relative;overflow:hidden;background:#101015;aspect-ratio:16/10}
@@ -76,6 +76,31 @@
     .project-card .pc-note{font-size:.68rem;line-height:1.45;color:#6f6a62}
     .proj-all{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.25rem;padding:.6rem 1.1rem;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);font-size:.78rem;letter-spacing:.08em;color:#e0c977;text-decoration:none;transition:background .3s,border-color .3s}
     .proj-all:hover{background:rgba(212,175,55,.18);border-color:rgba(212,175,55,.6)}
+    /* --- модалка проекта --- */
+    .pmodal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:14px}
+    .pmodal.open{display:flex}
+    .pmodal .pm-backdrop{position:absolute;inset:0;background:rgba(6,6,9,.84);backdrop-filter:blur(6px)}
+    .pmodal .pm-card{position:relative;z-index:1;width:min(720px,100%);max-height:calc(100svh - 28px);overflow:auto;border-radius:1.1rem;background:rgba(24,24,30,.985);border:1px solid rgba(212,175,55,.2);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+    .pm-shot{position:relative;width:100%;overflow:hidden;background:#0d0d11;aspect-ratio:16/9;max-height:min(320px,42vh)}
+    .pm-shot img{display:block;width:100%;height:100%;object-fit:cover}
+    .pm-close{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(13,13,17,.82);color:#e7e3d6;font-size:19px;line-height:1;cursor:pointer}
+    .pm-close:hover{color:#d4af37;border-color:rgba(212,175,55,.55)}
+    .pm-body{padding:18px 20px 22px}
+    .pm-meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#8a857c}
+    .pm-meta span{padding:.2rem .55rem;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+    .pm-name{margin:.6rem 0 0;font-size:1.55rem;letter-spacing:.02em;color:#ece8e2}
+    .pm-tag{margin:.5rem 0 0;font-size:.95rem;line-height:1.6;color:#b9b3a9}
+    .pm-desc{margin:.65rem 0 0;font-size:.86rem;line-height:1.7;color:#969188}
+    .pm-features{margin:.9rem 0 0;padding:0;list-style:none;display:grid;gap:.35rem;font-size:.82rem;color:#b9b3a9}
+    .pm-features:empty{display:none}
+    .pm-features li:before{content:"›";color:#d4af37;margin-right:.5rem}
+    .pm-hint{margin:.85rem 0 0;font-size:.72rem;line-height:1.5;color:#7d786f}
+    .pm-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+    .pm-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.1rem;border-radius:999px;font-size:.78rem;letter-spacing:.05em;text-decoration:none;border:1px solid rgba(212,175,55,.45);background:#d4af37;color:#1a1710;transition:filter .25s,background .25s}
+    .pm-btn:hover{filter:brightness(1.08)}
+    .pm-btn.ghost{background:transparent;color:#e0c977;border-color:rgba(212,175,55,.35)}
+    .pm-btn.ghost:hover{background:rgba(212,175,55,.14);filter:none}
+    .pm-note{margin:.9rem 0 0;font-size:.74rem;color:#6f6a62}
   </style>
 </head>
 <body class="font-sans antialiased">
@@ -153,7 +178,7 @@
       <div class="reveal max-w-2xl">
         <p class="text-xs uppercase tracking-[.25em] text-ambermute"><span id="kickerProjects"></span><span data-i18n="projectsKicker">Проекты</span></p>
         <h2 class="mt-3 font-serif text-4xl" data-i18n="projectsTitle">Что я сделал</h2>
-        <p class="mt-4 leading-7 text-stone-400" data-i18n="projectsText">Живые вещи, а не скриншоты: нажми на карточку — откроется сам проект.</p>
+        <p class="mt-4 leading-7 text-stone-400" data-i18n="projectsText">Нажми на карточку — расскажу, что это за штука. Внутри кнопки: открыть сайт или скачать сборку.</p>
       </div>
       <div id="projectsGrid" class="proj-grid mt-8"></div>
       <a id="projectsAll" class="proj-all" href="https://demorix777.github.io/demorix-hub/" target="_blank" rel="noopener"><span data-i18n="projectsAll">Все проекты — каталог</span> <span aria-hidden="true">→</span></a>
@@ -191,6 +216,23 @@
   </footer>
 
   <button id="musicButton" class="bottom-music rounded-full bg-ambermute px-4 py-2 text-xs font-medium text-[#181612] transition hover:bg-[#e3c45b] sm:px-5 sm:py-3 sm:text-sm"><span id="musicEmoji"></span> <span data-i18n="musicOn">Включить мою любимую музыку</span></button>
+
+  <div id="projectModal" class="pmodal" role="dialog" aria-modal="true" aria-labelledby="pmName" aria-hidden="true">
+    <div class="pm-backdrop" data-pm-close></div>
+    <div class="pm-card">
+      <button id="pmClose" class="pm-close" type="button" aria-label="Закрыть">×</button>
+      <div class="pm-shot"><img id="pmImage" alt=""></div>
+      <div class="pm-body">
+        <p id="pmMeta" class="pm-meta"></p>
+        <h3 id="pmName" class="pm-name font-serif"></h3>
+        <p id="pmTag" class="pm-tag"></p>
+        <p id="pmDesc" class="pm-desc"></p>
+        <ul id="pmFeatures" class="pm-features"></ul>
+        <p id="pmHint" class="pm-hint"></p>
+        <div id="pmActions" class="pm-actions"></div>
+      </div>
+    </div>
+  </div>
 
   <div id="lightbox" class="lightbox fixed inset-0 z-[60] items-center justify-center bg-black/90 p-5">
     <button id="closeLightbox" class="absolute right-6 top-5 text-3xl text-stone-300" aria-label="Закрыть">×</button>

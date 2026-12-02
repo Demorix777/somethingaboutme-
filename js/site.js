@@ -133,24 +133,34 @@
     });
   }
 
+  var projectList = [];
+
+  /* kind: game|site|app|mod, status: live|wip|local — подписи берём из texts */
+  function projectLabel(prefix, value) {
+    if (!value) return "";
+    var key = prefix + value.charAt(0).toUpperCase() + value.slice(1);
+    return t(key) || value;
+  }
+
   function renderProjects() {
     var host = $("projectsGrid");
     if (!host) return;
     host.innerHTML = "";
-    var list = (data.projects || []).filter(function (p) { return p && p.name && isHttpLink(p.href); });
-    list.forEach(function (p) {
-      var a = document.createElement("a");
-      a.className = "project-card matte";
-      a.href = String(p.href).trim();
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.setAttribute("aria-label", p.name + " — " + t("projectOpen"));
+    projectList = (data.projects || []).filter(function (p) {
+      return p && p.name;
+    });
+    projectList.forEach(function (p, i) {
+      var card = document.createElement("div");
+      card.className = "project-card matte";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", p.name + " — " + t("projectDetails"));
 
       var shot = document.createElement("div");
       shot.className = "pc-shot";
       var img = document.createElement("img");
       img.alt = p.name;
-      img.loading = "lazy";
+      img.loading = i > 2 ? "lazy" : "eager";
       if (isMedia(p.thumb)) img.src = p.thumb;
       img.onerror = function () {
         shot.style.background = "linear-gradient(135deg,#1d1d25,#101015)";
@@ -158,13 +168,10 @@
       };
       shot.appendChild(img);
 
-      var badge = (p.badge && (p.badge[lang] || p.badge.ru)) || "";
-      if (badge) {
-        var bd = document.createElement("span");
-        bd.className = "pc-badge";
-        bd.textContent = badge;
-        shot.appendChild(bd);
-      }
+      var badge = document.createElement("span");
+      badge.className = "pc-badge";
+      badge.textContent = projectLabel("kind", p.kind || "site");
+      shot.appendChild(badge);
 
       var body = document.createElement("div");
       body.className = "pc-body";
@@ -188,17 +195,99 @@
       }
       var go = document.createElement("span");
       go.className = "pc-go";
-      go.textContent = t("projectOpen") + " →";
+      go.textContent = t("projectDetails") + " →";
       body.appendChild(go);
 
-      a.appendChild(shot);
-      a.appendChild(body);
-      host.appendChild(a);
+      card.appendChild(shot);
+      card.appendChild(body);
+      card.onclick = function () { openProject(i); };
+      card.onkeydown = function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); openProject(i); }
+      };
+      host.appendChild(card);
     });
-    if (!list.length) {
+    if (!projectList.length) {
       var sec = $("projects");
       if (sec) sec.style.display = "none";
     }
+  }
+
+  function pmLink(text, href, ghost) {
+    var a = document.createElement("a");
+    a.className = "pm-btn" + (ghost ? " ghost" : "");
+    a.href = String(href).trim();
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = text;
+    return a;
+  }
+
+  function openProject(i) {
+    var p = projectList[i];
+    var m = $("projectModal");
+    if (!p || !m) return;
+
+    var img = $("pmImage");
+    if (img) {
+      img.src = isMedia(p.thumb) ? p.thumb : "";
+      img.alt = p.name;
+    }
+    var meta = $("pmMeta");
+    meta.innerHTML = "";
+    [projectLabel("kind", p.kind || "site"), projectLabel("status", p.status || "local"), p.year || ""].forEach(function (v) {
+      if (!v) return;
+      var s = document.createElement("span");
+      s.textContent = v;
+      meta.appendChild(s);
+    });
+    $("pmName").textContent = p.name;
+    $("pmTag").textContent = (p.tag && (p.tag[lang] || p.tag.ru)) || "";
+    $("pmDesc").textContent = (p.desc && (p.desc[lang] || p.desc.ru)) || "";
+
+    var ul = $("pmFeatures");
+    ul.innerHTML = "";
+    ((p.features && (p.features[lang] || p.features.ru)) || []).forEach(function (f) {
+      var li = document.createElement("li");
+      li.textContent = f;
+      ul.appendChild(li);
+    });
+
+    var hint = (p.hint && (p.hint[lang] || p.hint.ru)) || "";
+    var hintEl = $("pmHint");
+    hintEl.textContent = hint;
+    hintEl.style.display = hint ? "" : "none";
+
+    var acts = $("pmActions");
+    acts.innerHTML = "";
+    if (isHttpLink(p.site)) acts.appendChild(pmLink(t("projectOpenSite") + " →", p.site, false));
+    if (p.download && isHttpLink(p.download.url)) {
+      var dlText = t("projectDownload") +
+        (p.download.size ? " · " + p.download.size : "") +
+        (p.download.os ? " · " + p.download.os : "");
+      var dl = pmLink(dlText, p.download.url, !isHttpLink(p.site));
+      dl.setAttribute("download", "");
+      acts.appendChild(dl);
+    }
+    if (isHttpLink(p.repo)) acts.appendChild(pmLink(t("projectRepo"), p.repo, true));
+    if (!acts.children.length) {
+      var note = document.createElement("p");
+      note.className = "pm-note";
+      note.textContent = t("projectNoSite");
+      acts.appendChild(note);
+    }
+
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if ($("pmClose")) $("pmClose").focus();
+  }
+
+  function closeProject() {
+    var m = $("projectModal");
+    if (!m || !m.classList.contains("open")) return;
+    m.classList.remove("open");
+    m.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
   }
 
   function renderEvents() {
@@ -253,6 +342,7 @@
 
   function setLang(next, manual) {
     lang = next;
+    closeProject();
     if (manual) C.rememberLang(next);
     renderAll();
     var btn = $("languageButton");
@@ -496,11 +586,18 @@
       $("nextImage").onclick = function () { showImage(imageIndex + 1); };
       lb.onclick = function (e) { if (e.target === lb) lb.classList.remove("open"); };
       document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeProject();
         if (!lb.classList.contains("open")) return;
         if (e.key === "Escape") lb.classList.remove("open");
         if (e.key === "ArrowLeft") showImage(imageIndex - 1);
         if (e.key === "ArrowRight") showImage(imageIndex + 1);
       });
+    }
+
+    var pm = $("projectModal");
+    if (pm) {
+      if ($("pmClose")) $("pmClose").onclick = closeProject;
+      pm.querySelectorAll("[data-pm-close]").forEach(function (el) { el.onclick = closeProject; });
     }
 
     var revealObserver = new IntersectionObserver(function (entries) {
