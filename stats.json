@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-02T15:58:16.069036+00:00",
+  "updated": "2026-12-03T17:53:33.168634+00:00",
   "steam": {
     "onlineState": 1,
-    "inGame": "Teardown",
-    "lastlogoff": 1796160677,
+    "inGame": null,
+    "lastlogoff": 1796247062,
     "gamesCount": 190,
-    "hours": 4363.2,
+    "hours": 4364.6,
     "achievements": 2668,
     "perfect": 19,
     "source": "steam"
