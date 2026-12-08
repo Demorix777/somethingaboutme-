@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07T12:06:50.116165+00:00",
+  "updated": "2026-12-08T01:51:54.006563+00:00",
   "steam": {
-    "onlineState": 1,
+    "onlineState": 0,
     "inGame": null,
-    "lastlogoff": 1796590450,
+    "lastlogoff": 1796679081,
     "gamesCount": 191,
     "hours": 4370.4,
     "achievements": 2669,
