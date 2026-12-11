@@ -750,7 +750,9 @@
     "perfect": true
   },
   "2694490": {
-    "total": null
+    "total": 25,
+    "achieved": 0,
+    "perfect": false
   },
   "2709570": {
     "total": 54,
