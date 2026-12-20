@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20T07:24:01.813809+00:00",
+  "updated": "2026-12-20T13:35:45.854992+00:00",
   "steam": {
-    "onlineState": 0,
-    "inGame": null,
+    "onlineState": 1,
+    "inGame": "PUKEY GODDESS SHOT TRICK",
     "lastlogoff": 1797715830,
-    "gamesCount": 191,
-    "hours": 4371.3,
-    "achievements": 2669,
+    "gamesCount": 193,
+    "hours": 4372.3,
+    "achievements": 2673,
     "perfect": 19,
     "source": "steam"
   },
