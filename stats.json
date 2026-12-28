@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-28T07:07:13.620798+00:00",
+  "updated": "2026-12-28T17:40:20.488536+00:00",
   "steam": {
-    "onlineState": 0,
-    "inGame": null,
+    "onlineState": 1,
+    "inGame": "Grand Theft Auto V Legacy",
     "lastlogoff": 1798408832,
     "gamesCount": 192,
-    "hours": 4392.8,
+    "hours": 4401.2,
     "achievements": 2673,
     "perfect": 19,
     "source": "steam"
