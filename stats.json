@@ -1,7 +1,7 @@
 {
-  "updated": "2027-01-01T03:59:48.217143+00:00",
+  "updated": "2027-01-01T12:21:00.876790+00:00",
   "steam": {
-    "onlineState": 0,
+    "onlineState": 1,
     "inGame": null,
     "lastlogoff": 1798765245,
     "gamesCount": 192,
